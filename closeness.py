@@ -1,7 +1,7 @@
-from dijkstra import calculate_dijkstra
+from dijkstra import dijkstra
 
 def calculate_closeness(graph, source):
-    distances = calculate_dijkstra(graph, source)
+    distances = dijkstra(graph, source)
     total = sum(distances.values())
     
     if total == 0:
