@@ -1,5 +1,6 @@
 import argparse
 import gzip
+from statistics import mean
 
 from closeness import calculate_all_closeness
 from graph import Graph
@@ -28,7 +29,12 @@ def main():
         description="Calculate serial closeness centrality for an edge-list dataset."
     )
     parser.add_argument("dataset", help="Path to the .txt or .txt.gz edge-list file")
-    parser.add_argument("output", help="Path to the output results file")
+    parser.add_argument(
+        "output",
+        nargs="?",
+        default="output.txt",
+        help="Path to the output results file (default: output.txt)"
+    )
     args = parser.parse_args()
 
     print(f"Loading graph from {args.dataset}...")
@@ -41,6 +47,17 @@ def main():
         for vertex, score in results.items():
             file.write(f"{vertex} {score}\n")
 
+    top_five = sorted(
+        results.items(),
+        key=lambda item: item[1],
+        reverse=True
+    )[:5]
+
+    print("Top five nodes by closeness centrality:")
+    for vertex, score in top_five:
+        print(f"{vertex} {score}")
+
+    print(f"Average closeness centrality: {mean(results.values())}")
     print(f"Results saved to {args.output}")
 
 
